@@ -16,3 +16,5 @@
  - Support verifiable credentials
  - Identity hub support (will have more info what that one is after todays demo)
  - MVDS infrastructure with new DSP TRUEConnector
+ - GEN AI and TC
+ - Vocabulary provider integration (e.g. https://www.semantic-treehouse.nl/)

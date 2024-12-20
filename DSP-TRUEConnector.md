@@ -4,8 +4,9 @@ Contains information about Engineering DSP (DataspaceProtocol) TRUEConnector imp
 
 ## Development requirements
 
- - IDE : Eclipse STS, IntelliJ, VS Code
+ - IDE: Eclipse STS, IntelliJ, VS Code
  - Resources: 16Gb RAM, 5Gb of disk space, 8 thread Processor
+ - OS: Ubuntu 22.04 or Windows 10/11 (Flapdoodle the embedded mongodb for testing is not working on Ubuntu 24.x at the time of writing this)
  - Languages/Frameworks: Java 17, Maven 3.9.4 (compatible with java 17), SpringBoot 3.1.2 (Spring framework 6)
  - Database: MongoDB, Flapdoodle (embedded mongodb for testing)
  - Libraries: lombok, fasterxml.jackson, okhttp3, com.auth0:java-jwt, org.apache.commons:commons-lang3, org.apache.sshd:sshd-core, org.apache.sshd:sshd-sftp

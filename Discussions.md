@@ -41,8 +41,8 @@ We should create webhooks or triggers, when artifact is downloaded, to address f
    - There is valid agreement
    - Consumer requests data over http plane
    - Sends TransferCompleteMessage; on both sides TransferProcess.COMPLETED
-   - Consumer can request new TransferProcess for valid agreement -> on provider side this will fail since there is check to verify if TR for agreement exists.
-   - One of possibilities is to create new TP(agreementId).INITIALIZED but check
+   - Consumer can request new TransferProcess for valid agreement -> on provider side this will fail since there is check to verify if TP for agreement exists.
+   - One of possibilities is to create new TP(agreementId).INITIALIZED the moment when the previous TP changes to COMPLETED (in the same method use publisher to create TP initialized) but check
 
 ```
 TransferProcess transferProcessInitialized = transferProcessRepository.findByAgreementId(transferRequestMessage.getAgreementId())

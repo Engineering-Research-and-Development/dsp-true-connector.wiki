@@ -5,26 +5,28 @@ Marko, David and Igor
 
 ## Notes
 
-- Fix dataset/dataService to have correct behavior: Json and pdf offers will be treated as separate datasets, one for each "representation"; probably this should be handled on UI side; check if initial data update is required
+- Fix dataset/dataService to have correct behaviour: Json and pdf offers will be treated as separate datasets, one for each "representation"; the focus should be on type of distribution: HTTP-Pull or HTTP-push; check if initial data update is required
 - Data Transfer flow:
    - Start transfer
-   - transferring bytes of data over supported dataPlane
-   - store on receiver side (if required by dataPlane); in case of HTTP, artifact needs to be uploaded into storage
-   - side which initiated sending bytes sends TransferCompleteMessage
+   - Transferring bytes of data over supported dataPlane
+   - Store on receiver side (if required by dataPlane); in case of HTTP, artifact needs to be uploaded into storage
+   - Side which initiated sending bytes sends TransferCompleteMessage
+   - Suspended transfer depends on selected dataPlane; http does not support "out of the box" suspend;
+While S3 bucket-to-bucket supports
 
 - Various transfer types:
     - Transfer one artifact/file 
     - Transfer one artifact/file "every day"
     - Streaming data transfer
-Suspended transfer depends on selected dataPlane; http does not support "out of the box" suspend;
-While S3 bucket-to-bucket supports
+
+
 
 - S3 Bucket to Bucket transfer
-We should create webhooks, when artifact is downloaded, to address following:
- - webhooks MUST be created by connector using AWS SDK
- - on provider side, to trigger sending TransferComplete message
- - on consumer side, when artifact is "consumed" or viewed, increase policy usage
- - for http push transfer, webhook can fire request to connector so that connector checks once again if policy is valid; this use case covers that pre-signed URL is created one month ago, while agreement was ok, and consumer did not get data back then
+We should create webhooks or triggers, when artifact is downloaded, to address following:
+   - webhooks/triggers MUST be created by connector using AWS SDK
+   - on provider side, to trigger sending TransferComplete message
+   - on consumer side, when artifact is "consumed" or viewed, increase policy usage
+   - for http push transfer, webhook can fire request to connector so that connector checks once again if policy is valid; this use case covers that pre-signed URL is created one month ago, while agreement was ok, and consumer did not get data back then
 
 - Investigate possibility to use Localstack
 

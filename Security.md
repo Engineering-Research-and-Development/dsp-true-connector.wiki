@@ -1,10 +1,9 @@
 
 ## Software Bill of Materials (SBOM)
 
-This repository publishes a Software Bill of Materials (SBOM) — a machine-readable inventory of all open-source
-libraries and transitive dependencies bundled in the TRUE Connector.
+This repository publishes a Software Bill of Materials (SBOM) — a machine-readable inventory of all open-source libraries and transitive dependencies bundled in the TRUE Connector.
 
-The file [sbom.json](https://github.com/user-attachments/files/27436144/sbom.json) is generated automatically during every release using the CycloneDX
+The file [sbom.json](https://github.com/user-attachments/files/27436144/sbom.json) is generated automatically (current version is from develop branch, version 0.6.12-SNAPSHOT) during every release using the CycloneDX
 Maven Plugin (https://github.com/CycloneDX/cyclonedx-maven-plugin) and follows the CycloneDX 1.5 (https://cyclonedx.org/specification/overview/) standard in JSON format.
 
 ### What Does It Contain?
